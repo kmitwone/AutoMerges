@@ -6,16 +6,16 @@
 >
 > **授权说明（重要）**：总控本身不替代上游授权。本工具必须配合**已激活授权的 ReelPorter（下载合并 :8765）**与 **VARC（比例转换 :9527）** 才能运行。两款上游软件都在各自服务内部强制校验授权（Ed25519 签名 + 机器码绑定），未授权时所有核心接口直接返回 403。因此**未获得上游授权的用户无法使用本流水线执行解析、下载、合并、比例转换与生封面标题**，也无法通过修改总控绕过。
 
-## 最新版本下载（v1.2.1 · 四平台）
+## 最新版本下载（v1.3.0 · 四平台）
 
 所有历史安装包见 [Releases 页面](https://github.com/kmitwone/AutoMerges/releases)。SHA256 校验文件：[checksums.txt](https://github.com/kmitwone/AutoMerges/releases/latest/download/checksums.txt)。
 
 | 平台 | 安装压缩包（推荐） | 单文件裸程序（备选） | 启动方式 |
 | --- | --- | --- | --- |
-| **Windows 64 位（推荐）** | [AutoMerge-v1.2.1-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.2.1-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | 解压后双击 `启动集成平台.bat` 或 `AutoMerge.exe`，浏览器打开 `http://127.0.0.1:9600` |
-| **Linux x86_64** | [AutoMerge-v1.2.1-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.2.1-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start.sh`（或 `./AutoMerge`） |
-| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.2.1-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.2.1-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge start.sh && xattr -cr .`，再运行 `./start.sh` |
-| **macOS · Intel 芯片** | [AutoMerge-v1.2.1-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.2.1-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
+| **Windows 64 位（推荐）** | [AutoMerge-v1.3.0-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.3.0-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
+| **Linux x86_64** | [AutoMerge-v1.3.0-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.3.0-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
+| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.3.0-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.3.0-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
+| **macOS · Intel 芯片** | [AutoMerge-v1.3.0-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.3.0-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
 
 > 提示：GitHub 自动附带的 `Source code (zip)` 只打包了本仓库的这份 `README.md` 说明，不含任何程序源码。下载安装请直接使用上表中的压缩包或单文件程序。
 >
@@ -35,7 +35,7 @@
 | **VARC（视频比例转换）** | `9527` | 16:9 模糊填充比例转换、去 BGM 只留人声、AI 生封面图与标题 | [VARCS Releases](https://github.com/kmitwone/VARCS/releases) | **必须完成授权激活**；在 VARC「AI 封面与标题 → API 分组配置」里配好**文本模型**与**生图模型**的 Base URL / Key / Model 并保存 |
 
 - 未授权时：ReelPorter 与 VARC 的所有核心业务接口都会返回 `403 license_required`，总控也会直接拦截「加入流水线、批量并发、解析入池、自动抓取、切换全自动挂机」等操作，页面顶部会出现红色「流水线未解锁」横幅和「去授权」按钮。
-- 上游不在默认目录时，可在启动前设置环境变量指定：
+- 上游目录自动识别：支持源码目录、ReelPorter 便携/安装版（`python/python.exe`）、VARC 打包版（`VARC.exe`）、抓取助手打包版（`CNSdramas.exe`）。可自动查找总控同级及父目录下的同名文件夹；找不到时可在总控网页「**参数设置 → 上游服务目录**」直接填写各工具所在文件夹（即时生效），或在启动前设置环境变量指定：
   - `AUTOMERGE_SCRAPER_DIR`（抓取助手目录）
   - `AUTOMERGE_REEL_DIR`（ReelPorter 目录）
   - `AUTOMERGE_VARC_DIR`（VARC 目录）
@@ -54,8 +54,12 @@
 
 ## 二、快速上手
 
-1. 先启动 **ReelPorter（8765）** 与 **VARC（9527）**，确认两者均已激活授权（VARC 已配好 AI 模型 Key）。
-2. 解压对应平台的 AutoMerge 安装包并启动（默认地址 `http://127.0.0.1:9600`）。
+1. **下载并激活上游工具**：从上方 Releases 安装 **ReelPorter（8765）** 与 **VARC（9527）**，至少各自启动激活一次授权（VARC 需配好 AI 模型 Key）。**平时无需再分别双击启动它们**，交给总控统一启动即可。
+2. **一键启动全部（v1.3.0 新入口，不占用多个黑窗口）**：
+   - 解压 AutoMerge 安装包。Windows 直接双击 **`一键启动全部服务.vbs`**（完全无黑窗口）或 **`一键启动全部服务.bat`**（窗口约 3 秒自动关闭）：自动在后台隐藏并行启动抓取助手(8788，可选)、ReelPorter(8765)、VARC(9527) 和总控(9600)，只打开一个总控网页 `http://127.0.0.1:9600`。
+   - 若只打开了总控，也可点网页右上角「**一键启动全部**」按钮（上游全部后台隐藏运行、不弹黑窗口），旁边「**停止上游**」可停止三个上游服务而保留总控网页。
+   - 需要彻底全部退出时，Windows 双击 **`一键停止全部服务.bat`**；macOS / Linux 执行 `./stop-all.sh`。也可在终端用 `AutoMerge.exe --start-all [--no-scraper]` 和 `AutoMerge.exe --stop-all [--keep-hub]`。
+   - 首次打开若提示未授权或离线：确认 ReelPorter、VARC 安装目录能被识别（必要时在「参数设置 → 上游服务目录」手动指定），然后按提示点「去授权」激活，再点「重新检查授权」。
 3. 看总控顶部授权横幅：
    - **绿色「✓ 流水线已解锁」**：可以正常使用手动、批量并发和全自动挂机模式。
    - **红色「流水线未解锁」**：按提示点「去授权」打开对应核心服务原生网页完成激活，再点「重新检查授权」。
@@ -94,7 +98,8 @@
 | 「开始抓取到候选池」按钮是灰色点不动 | 抓取助手（8788）处于离线或未授权状态。这是设计如此：自动抓取需要抓取进程。可点旁边「启动抓取助手」并授权，或直接用「手动输入解析地址」粘贴链接解析入池（无需抓取助手）。 |
 | 解析 TikTok 失败或返回 401/403 | TikTok Cookie 失效。在 ReelPorter 里重新登录/更新 Cookie，或在总控「参数设置」里粘贴新的 TikTok Cookie。红果 App 通道免登录不受此影响。 |
 | 生封面或标题失败 | 检查 VARC（9527）里是否已配置并保存好可用的文本模型和生图模型 API Key；修复后点对应步骤「重试」即可，不需要重新下载视频。 |
-| 双击 `AutoMerge.exe` 后浏览器没自动打开 | 手动在浏览器输入 `http://127.0.0.1:9600`。若提示端口被占用，先关掉之前已经开着的总控窗口。 |
+| 双击 `AutoMerge.exe` 后浏览器没自动打开 | 手动在浏览器输入 `http://127.0.0.1:9600`。若提示端口被占用，说明总控已经在后台运行（直接访问即可，或用 `一键停止全部服务.bat` 关闭后再启动）。 |
+| 每次启动都要开好几个黑窗口 / 上游目录不在默认位置 | 双击 `一键启动全部服务.vbs` 即可零窗口一键拉起全部服务；若某个上游没被自动识别，在网页「参数设置 → 上游服务目录」填上它的解压/安装文件夹即可。 |
 | 一键脚本（bat / sh）在特殊终端环境下 Python 一闪而退 | v1.2.1 起启动脚本与总控内部拉起子进程已自动清除宿主环境变量里的 `PYTHONPATH` / `NODE_OPTIONS` 干扰；请使用官方压缩包内附带的启动脚本启动。 |
 
 ---
