@@ -6,16 +6,16 @@
 >
 > **授权说明（重要）**：总控本身不替代上游授权。本工具必须配合**已激活授权的 ReelPorter（下载合并 :8765）**与 **VARC（比例转换 :9527）** 才能运行。两款上游软件都在各自服务内部强制校验授权（Ed25519 签名 + 机器码绑定），未授权时所有核心接口直接返回 403。因此**未获得上游授权的用户无法使用本流水线执行解析、下载、合并、比例转换与生封面标题**，也无法通过修改总控绕过。
 
-## 最新版本下载（v1.4.2 · 四平台）
+## 最新版本下载（v1.4.3 · 四平台）
 
 所有历史安装包见 [Releases 页面](https://github.com/kmitwone/AutoMerges/releases)。SHA256 校验文件：[checksums.txt](https://github.com/kmitwone/AutoMerges/releases/latest/download/checksums.txt)。
 
 | 平台 | 安装压缩包（推荐） | 单文件裸程序（备选） | 启动方式 |
 | --- | --- | --- | --- |
-| **Windows 64 位（推荐）** | [AutoMerge-v1.4.2-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.2-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
-| **Linux x86_64** | [AutoMerge-v1.4.2-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.2-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
-| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.2-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.2-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
-| **macOS · Intel 芯片** | [AutoMerge-v1.4.2-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.2-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
+| **Windows 64 位（推荐）** | [AutoMerge-v1.4.3-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.3-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
+| **Linux x86_64** | [AutoMerge-v1.4.3-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.3-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
+| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.3-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.3-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
+| **macOS · Intel 芯片** | [AutoMerge-v1.4.3-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.3-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
 
 > **「单文件裸 `AutoMerge.exe`」与「zip 解压后双击 VBS」的区别**：直接双击裸 `AutoMerge.exe` 也能运行，但它只启动总控本身（留一个常驻总控黑窗口，关闭即停止），不会自动启动三个上游；解压 zip 后双击 `一键启动全部服务.vbs` 才会全程零黑窗同时拉起全部服务并自动打开网页。若只下载了裸 exe，也可创建快捷方式并在「目标」末尾加 ` --start-all`，双击快捷方式即可一键全启。
 >
@@ -23,7 +23,16 @@
 >
 > macOS 说明：程序已做 ad-hoc 签名但未做苹果官方公证，首次运行若被 Gatekeeper 拦截，执行 `xattr -cr .`（或右键 →「打开」）即可。
 
-### v1.4.2 更新亮点（版本号展示 + 一键自动更新）
+### v1.4.3 更新亮点（候选池热度 + 第 4 步可控 + 卡片分页 + AI 风格语言自定义）
+
+- **候选池「播放量 / 热度」**：显示平台热度值（如 热度 305.1万），历史旧候选自动从抓取助手累计库与最近抓取批次回填热度。
+- **一键批量「本次部数」自动联动**：默认 0（不限）并自动跟随批量来源数量实时填写（已勾选 / 按筛选 / 手动链接去重数）；手动修改后保留，切换来源或筛选恢复自动。
+- **第 4 步 VARC 比例转换可控可视**：新增「取消转换」（只取消第 4 步，保留成片与封面标题）与「重新转换」按钮；真实进度（百分比 + 已用时间 + 去BGM并行双进度）；排队时显示「VARC 排队中（前方还有 N 个任务）」位次；VARC 任务丢失自动重新提交。不再有「一直显示进行中却看不到进度」的假卡死。
+- **任务卡片列表**：新增多选批量删除（全选本页 / 选中全部已取消 / 选中全部已结束，只删卡片记录不动成品文件）与分页（每页 5/10/20/50 条）。
+- **AI 封面标题完整自定义（需搭配 VARC v1.1.14+）**：标题/生图接口 URL、API Key、模型名；标题风格 6 种预设多选（数字反差钩子/悬念留白/身份反转/情绪共鸣/复仇打脸爽感/甜宠占有欲）；爆款封面参考风格 5 种预设多选（大字冲击/人物情绪特写/电影海报质感/对比分屏/光影剪影）；封面与标题文字语言（纯英文/简体中文/中英双语，双语 TXT 附中文对照）；自定义标题要求与封面提示词模板（支持 {headline} 等占位符）。
+
+### v1.4.2 更新亮点（历史）
+### v1.4.2 更新亮点（历史）（版本号展示 + 一键自动更新）
 
 - **总控版本号直观可见**：顶栏标题旁直接显示当前版本徽标（如 v1.4.2），上方三个上游服务状态胶囊也同步显示各自版本号（抓取助手 / 下载合并 ReelPorter / VARC）。
 - **新增「检查更新 / 一键更新」**：顶栏右上角新增检查更新按钮，点击即可查询公开仓最新 Release，查看版本更新日志与下载进度；后台也会每 30 分钟静默检查一次，有新版本时版本徽标和按钮自动变绿提醒。
