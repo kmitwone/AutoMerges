@@ -6,28 +6,41 @@
 >
 > **授权说明（重要）**：总控本身不替代上游授权。本工具必须配合**已激活授权的 ReelPorter（下载合并 :8765）**与 **VARC（比例转换 :9527）** 才能运行。两款上游软件都在各自服务内部强制校验授权（Ed25519 签名 + 机器码绑定），未授权时所有核心接口直接返回 403。因此**未获得上游授权的用户无法使用本流水线执行解析、下载、合并、比例转换与生封面标题**，也无法通过修改总控绕过。
 
-## 最新版本下载（v1.4.0 · 四平台）
+## 最新版本下载（v1.4.1 · 四平台）
 
 所有历史安装包见 [Releases 页面](https://github.com/kmitwone/AutoMerges/releases)。SHA256 校验文件：[checksums.txt](https://github.com/kmitwone/AutoMerges/releases/latest/download/checksums.txt)。
 
 | 平台 | 安装压缩包（推荐） | 单文件裸程序（备选） | 启动方式 |
 | --- | --- | --- | --- |
-| **Windows 64 位（推荐）** | [AutoMerge-v1.4.0-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.0-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
-| **Linux x86_64** | [AutoMerge-v1.4.0-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.0-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
-| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.0-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.0-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
-| **macOS · Intel 芯片** | [AutoMerge-v1.4.0-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.0-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
+| **Windows 64 位（推荐）** | [AutoMerge-v1.4.1-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.1-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
+| **Linux x86_64** | [AutoMerge-v1.4.1-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.1-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
+| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.1-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.1-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
+| **macOS · Intel 芯片** | [AutoMerge-v1.4.1-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.1-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
 
+> **「单文件裸 `AutoMerge.exe`」与「zip 解压后双击 VBS」的区别**：直接双击裸 `AutoMerge.exe` 也能运行，但它只启动总控本身（留一个常驻总控黑窗口，关闭即停止），不会自动启动三个上游；解压 zip 后双击 `一键启动全部服务.vbs` 才会全程零黑窗同时拉起全部服务并自动打开网页。若只下载了裸 exe，也可创建快捷方式并在「目标」末尾加 ` --start-all`，双击快捷方式即可一键全启。
+>
 > 提示：GitHub 自动附带的 `Source code (zip)` 只打包了本仓库的这份 `README.md` 说明，不含任何程序源码。下载安装请直接使用上表中的压缩包或单文件程序。
 >
 > macOS 说明：程序已做 ad-hoc 签名但未做苹果官方公证，首次运行若被 Gatekeeper 拦截，执行 `xattr -cr .`（或右键 →「打开」）即可。
 
-### v1.4.0 更新亮点
+### v1.4.1 更新亮点（最新）
+
+- **保存目录跟随总控安装路径，不再写死盘符**：第 1 步「结果与封面保存目录」默认改为总控程序所在目录下的 `scrape_output/`（原封面在其 `covers/` 子目录，与流水线成品目录 `output/` 分开）。无论装在 G 盘、D 盘还是任意文件夹，默认目录都自动跟随；旧版写死的 G 盘路径或当前电脑不存在的盘符会自动回退默认目录。也可以手动填写其它有效路径或点「恢复默认目录」一键重置。
+- **修复「候选池没有更新」**：
+  - 修复前端表格缓存签名漏掉更新时间、播放量、版权方、封面等字段导致抓取完成后表格不重绘的问题；
+  - 本次抓取或导入的短剧（含已在池子里的老项）统一**置顶到候选池最上方**，并实时更新来源批次与「入池刷新」时间；
+  - 抓取结束后自动刷新「历史抓取批次」下拉框并选中新批次，弹出「新增 X 部 / 更新 Y 部 / 无变化跳过 Z 部」明确摘要；
+  - 手动模式下无变化的跳过项也会一并放入候选池（排在保留项下方、不默认勾选），方便直接查看或手动勾选；同时修复极端情况下抓取跟踪状态卡死导致后续点不动抓取的问题。
+- **新增版权方 / 制作方筛选（对齐抓取助手 v2.2.1）**：
+  - **抓取前（红果）**：第 1 步新增「版权方 / 制作方大类筛选」（个人 / 工作室 / 公司 / 企业 / 其他机构 / 未公开），带「不限（全选）」「仅公司 / 企业」「排除个人」快捷按钮，直接传给抓取端在抓取时过滤（建议抓取助手升级到 v2.2.1+）；
+  - **抓取后（候选池）**：新增「平台」「版权方大类」「版权方名称」（下拉列出当前所有版权方及部数，支持输入部分名称模糊匹配）筛选和「重置筛选」。筛选生效时「全选 / 全不选」只作用于筛选出的结果，方便按版权方批量入队或批量移除；表格作者栏明确显示版权方名称和大类徽标。
+
+### v1.4.0 更新回顾
 
 - **新增「抖音短剧」渠道**：抓取平台新增抖音（16 个栏目，默认榜单热剧 `dy_billboard`，支持上线时间筛选与排序），支持「导入抖音累计库」、手动粘贴抖音链接解析入池、补查抖音时长、批量并发「仅抖音」筛选，以及命令行 `--platform douyin`。
 - **抖音 Cookie 独立隔离**：「参数设置」新增独立的「抖音 Cookie」输入框。抖音链路只使用抖音 Cookie（留空则先免登录尝试），**绝不自动拿 TikTok Cookie 代替**，避免污染抖音请求。
-- **彻底修复满屏 Terminal 黑窗口**：此前后台用 `pythonw.exe` 运行 ReelPorter 后，其健康检查每隔几秒探测 `ffmpeg`、`node` 等工具版本时会新申请控制台，被 Win11 默认终端 Windows Terminal 弹成大量「Terminal」窗口。v1.4.0 通过启动级 `CREATE_NO_WINDOW` 子进程钩子彻底拦截所有子进程窗口（含 Playwright 驱动），实测一键全启、反复启停与高频健康轮询全程窗口数为 **0**。
-- **适配上游最新版本**：推荐搭配 **抓取助手 v2.2.0+**（新增抖音渠道）、**ReelPorter v1.1.1+**（新增抖音解析下载）、**VARC v1.1.11+**。
-- **问题修复**：修复命令行 `--stop-all` 报 `key is not defined` 的问题；上游服务冷启动就绪等待上限提升至 120 秒，减少误报超时。
+- **彻底修复满屏 Terminal 黑窗口**：通过启动级 `CREATE_NO_WINDOW` 子进程钩子彻底拦截 ReelPorter 工具探针等所有子进程窗口（含 Playwright 驱动），实测一键全启、反复启停与高频健康轮询全程窗口数为 **0**。
+- **适配上游最新版本**：推荐搭配 **抓取助手 v2.2.1+**（含抖音渠道与红果制作方筛选）、**ReelPorter v1.1.1+**（抖音解析下载）、**VARC v1.1.11+**；修复命令行 `--stop-all` 报 `key is not defined` 的问题。
 
 ---
 
@@ -74,11 +87,11 @@
 4. 切换模式（页面顶部）：**手动勾选模式** 或 **全自动挂机模式**（切换全自动同样要求核心两服务已授权）。
 5. 让短剧进入候选池（第 1 步，任选其一）：
    - **手动输入解析地址（推荐，无需抓取助手）**：在常驻输入框每行粘贴一个链接（支持 TikTok 链接、红果 `https://hongguoduanju.com/player/<id>` / `series_id=` 链接、抖音 `https://www.douyin.com/series/...`、`/video/...`、带 `modal_id=` 的链接或分享短链，可混贴自动识别平台），点「解析并加入候选池」，自动解析出剧名、原封面、集数和总时长并默认勾选。解析失败的行会保留并显示原因，方便改完重试。
-   - **自动抓取到候选池**：需抓取助手在线且已授权。平台可选 **TikTok / 红果（App 免登录）/ 抖音短剧**；抖音支持 16 个栏目与上线时间筛选，三个平台的表单参数分开记忆。
-   - **导入累计库 / 历史批次**：导入本地累计库（含抖音累计库）不要求抓取助手在线。
+   - **自动抓取到候选池**：需抓取助手在线且已授权。平台可选 **TikTok / 红果（App 免登录）/ 抖音短剧**；抖音支持 16 个栏目与上线时间筛选，红果支持「版权方/制作方大类」抓取前过滤，三个平台的表单参数分开记忆。「结果与封面保存目录」默认在总控安装目录下的 `scrape_output/`，自动跟随安装路径。
+   - **导入累计库 / 历史批次**：导入本地累计库（含抖音累计库）不要求抓取助手在线。本批抓取或导入的短剧会置顶到候选池最上方，并在「入池刷新」一栏显示时间。
 6. 候选池管理：
    - 表格带「**总时长**」列（如 `35分57秒`、`1小时45分`），历史缺失时长可点「补查缺失时长」或行内补查；合并完成后也会自动回填精确总时长。
-   - 支持搜索、按平台标签区分（蓝=TikTok、红=红果、紫=抖音）、全选/反选。
+   - 支持搜索、平台筛选（蓝=TikTok、红=红果、紫=抖音）、**版权方大类 / 版权方名称筛选**与重置筛选。筛选生效时「全选 / 全不选」只作用于当前筛选出的结果。
    - **批量删除已勾选**（按钮实时显示选中数量）和**清空候选池**：只移除候选列表记录，**不删除磁盘上的视频文件**，也不影响已在运行的任务卡片。
 7. 加入流水线开跑（第 2、3 步）：
    - 勾选候选后点「将选中短剧加入流水线」。
@@ -107,7 +120,8 @@
 | 解析 TikTok 失败或返回 401/403 | TikTok Cookie 失效。在 ReelPorter 里重新登录/更新 Cookie，或在总控「参数设置」里粘贴新的 TikTok Cookie。红果 App 通道免登录不受此影响。 |
 | 抖音手动解析提示「这个短剧没能读出剧集列表」或 `douyin_series_empty` | 抖音网页整剧展开未登录时触发了平台安全验证。打开总控「参数设置 → 抖音 Cookie」，粘贴已登录 `douyin.com` 的完整 Cookie 保存后重试；也可优先用带 `modal_id=` 或 `/video/` 的抖音链接（免登录解析成功率更高），或直接从抖音累计库导入（自带官方总时长）。抖音链路不会使用 TikTok Cookie。 |
 | 生封面或标题失败 | 检查 VARC（9527）里是否已配置并保存好可用的文本模型和生图模型 API Key；修复后点对应步骤「重试」即可，不需要重新下载视频。 |
-| 双击 `AutoMerge.exe` 后浏览器没自动打开 | 手动在浏览器输入 `http://127.0.0.1:9600`。若提示端口被占用，说明总控已经在后台运行（直接访问即可，或用 `一键停止全部服务.bat` 关闭后再启动）。 |
+| 双击 `AutoMerge.exe` 后浏览器没自动打开，或桌面上一直有一个总控黑窗口 | 直接双击裸 `AutoMerge.exe` 只会启动总控（那个命令行窗口就是总控本体，关掉它服务就停了），不会自动启动上游。推荐使用 zip 内 `一键启动全部服务.vbs` 零黑窗启动全部服务。若浏览器没开，手动访问 `http://127.0.0.1:9600`；提示端口占用说明总控已在运行。 |
+| 抓完短剧感觉候选池没变 | 请使用 **v1.4.1 及以上版本**：修复了表格缓存签名不刷新问题。另外「最新更新时间」指的是剧集在平台上的更新时间，若平台剧集未加更该时间本就不会变；现在每行下方还有「入池刷新」时间，且本批结果会置顶到最上方。若默认「只保留新剧+有更新」导致全部去重，可在「含被去重跳过项」打勾导入查看，或改用「全部保留并标注」。 |
 | 弹出大量「Terminal」黑窗口或黑框 | 请务必使用 **v1.4.0 及以上版本** 并通过 `一键启动全部服务.vbs` 启动；v1.4.0 已拦截 ReelPorter 工具探针子进程的控制台创建，无需再单独双击上游软件的黑框启动脚本。若上游目录没被自动识别，在网页「参数设置 → 上游服务目录」填上它的解压/安装文件夹即可。 |
 | 一键脚本（bat / sh）在特殊终端环境下 Python 一闪而退 | v1.2.1 起启动脚本与总控内部拉起子进程已自动清除宿主环境变量里的 `PYTHONPATH` / `NODE_OPTIONS` 干扰（仅注入总控自有的无窗口目录）；请使用官方压缩包内附带的启动脚本启动。 |
 
