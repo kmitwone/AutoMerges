@@ -6,16 +6,16 @@
 >
 > **授权说明（重要）**：总控本身不替代上游授权。本工具必须配合**已激活授权的 ReelPorter（下载合并 :8765）**与 **VARC（比例转换 :9527）** 才能运行。两款上游软件都在各自服务内部强制校验授权（Ed25519 签名 + 机器码绑定），未授权时所有核心接口直接返回 403。因此**未获得上游授权的用户无法使用本流水线执行解析、下载、合并、比例转换与生封面标题**，也无法通过修改总控绕过。
 
-## 最新版本下载（v1.4.7 · 四平台）
+## 最新版本下载（v1.4.8 · 四平台）
 
 所有历史安装包见 [Releases 页面](https://github.com/kmitwone/AutoMerges/releases)。SHA256 校验文件：[checksums.txt](https://github.com/kmitwone/AutoMerges/releases/latest/download/checksums.txt)。
 
 | 平台 | 安装压缩包（推荐） | 单文件裸程序（备选） | 启动方式 |
 | --- | --- | --- | --- |
-| **Windows 64 位（推荐）** | [AutoMerge-v1.4.7-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.7-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
-| **Linux x86_64** | [AutoMerge-v1.4.7-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.7-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
-| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.7-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.7-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
-| **macOS · Intel 芯片** | [AutoMerge-v1.4.7-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.7-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
+| **Windows 64 位（推荐）** | [AutoMerge-v1.4.8-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.8-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
+| **Linux x86_64** | [AutoMerge-v1.4.8-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.8-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
+| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.8-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.8-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
+| **macOS · Intel 芯片** | [AutoMerge-v1.4.8-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.8-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
 
 > **「单文件裸 `AutoMerge.exe`」与「zip 解压后双击 VBS」的区别**：直接双击裸 `AutoMerge.exe` 也能运行，但它只启动总控本身（留一个常驻总控黑窗口，关闭即停止），不会自动启动三个上游；解压 zip 后双击 `一键启动全部服务.vbs` 才会全程零黑窗同时拉起全部服务并自动打开网页。若只下载了裸 exe，也可创建快捷方式并在「目标」末尾加 ` --start-all`，双击快捷方式即可一键全启。
 >
@@ -23,7 +23,14 @@
 >
 > macOS 说明：程序已做 ad-hoc 签名但未做苹果官方公证，首次运行若被 Gatekeeper 拦截，执行 `xattr -cr .`（或右键 →「打开」）即可。
 
-### v1.4.7 更新（时长筛选 + 总进度条 + 卡片折叠 + GPU/CPU 并行加速）
+### v1.4.8 更新（自动并发 + 勾选筛选 + 任务状态筛选与一键续跑）
+
+- **并发槽位自动按本机配置推荐**：按 CPU 核数 / 内存 / VARC 转换通道自动推荐（4 核→2，8 核大内存→3~4），面板新增「自动（按本机配置推荐：N 部）」选项；手动改数值后转手动模式，选回自动即恢复。
+- **候选池「勾选状态」筛选**：全部 / 已勾选 / 未勾选，可叠加平台、版权方、时长、搜索筛选。
+- **第 2、3 步状态筛选 + 一键启动未完成任务**：支持按 未完成 / 未开始 / 进行中 / 需处理 / 已取消 / 已完成 筛选卡片（分页随之变化）；「一键启动筛选出的未完成任务（第2、3步）」保留已完成步骤，只续跑未完成步骤。
+
+### v1.4.7 更新（历史）
+（时长筛选 + 总进度条 + 卡片折叠 + GPU/CPU 并行加速）
 
 - **候选池时长筛选**：新增「总时长」预设（≤30分 / 30-60分 / 1-2小时 / ≥2小时 / 时长未知）与最短/最长时长（分钟）输入，可与平台、版权方筛选组合。
 - **第 2、3 步总进度条**：按每部任务五个步骤加权汇总，显示总进度百分比与完成/进行中/排队/需处理数量，并支持全部展开/全部折叠。
