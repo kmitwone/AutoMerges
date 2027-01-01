@@ -12,16 +12,23 @@
 
 | 平台 | 安装压缩包（推荐） | 单文件裸程序（备选） | 启动方式 |
 | --- | --- | --- | --- |
-| **Windows 64 位（推荐）** | [AutoMerge-v1.4.10-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.10-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
-| **Linux x86_64** | [AutoMerge-v1.4.10-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.10-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
-| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.10-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.10-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
-| **macOS · Intel 芯片** | [AutoMerge-v1.4.10-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.10-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
+| **Windows 64 位（推荐）** | [AutoMerge-v1.4.11-win-x64.zip](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.11-win-x64.zip) | [AutoMerge.exe](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge.exe) | **推荐双击 `一键启动全部服务.vbs`**：完全无黑窗口，一步同时拉起上游服务与总控；停止用 `一键停止全部服务.bat` |
+| **Linux x86_64** | [AutoMerge-v1.4.11-linux-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.11-linux-x64.tar.gz) | [AutoMerge-linux-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-linux-x64) | 解压后 `chmod +x` 并运行 `./start-all.sh` 一键全启（或 `./start.sh` 只启动总控） |
+| **macOS · Apple 芯片 (M1/M2/M3/M4)** | [AutoMerge-v1.4.11-macos-arm64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.11-macos-arm64.tar.gz) | [AutoMerge-macos-arm64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-arm64) | 先执行一次 `chmod +x AutoMerge *.sh && xattr -cr .`，再运行 `./start-all.sh` |
+| **macOS · Intel 芯片** | [AutoMerge-v1.4.11-macos-x64.tar.gz](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-v1.4.11-macos-x64.tar.gz) | [AutoMerge-macos-x64](https://github.com/kmitwone/AutoMerges/releases/latest/download/AutoMerge-macos-x64) | 同上，先 `xattr -cr .` 去除隔离属性再启动 |
 
 > **「单文件裸 `AutoMerge.exe`」与「zip 解压后双击 VBS」的区别**：直接双击裸 `AutoMerge.exe` 也能运行，但它只启动总控本身（留一个常驻总控黑窗口，关闭即停止），不会自动启动三个上游；解压 zip 后双击 `一键启动全部服务.vbs` 才会全程零黑窗同时拉起全部服务并自动打开网页。若只下载了裸 exe，也可创建快捷方式并在「目标」末尾加 ` --start-all`，双击快捷方式即可一键全启。
 >
 > 提示：GitHub 自动附带的 `Source code (zip)` 只打包了本仓库的这份 `README.md` 说明，不含任何程序源码。下载安装请直接使用上表中的压缩包或单文件程序。
 >
 > macOS 说明：程序已做 ad-hoc 签名但未做苹果官方公证，首次运行若被 Gatekeeper 拦截，执行 `xattr -cr .`（或右键 →「打开」）即可。
+
+### v1.4.11 更新（第 4 步人声分离防卡死与槽位修复 + 一键续跑说明明确）
+
+- **强烈建议同步升级 VARC 到 v1.1.19 的关键修复**：v1.1.18 的并发槽位保护存在未初始化缺陷，会导致 `lane.active` 只增不减——跑完前 2 个任务（CPU 模式第 1 个）后后续转换全部永久排队；v1.1.19 已改为精确按任务持有标记归还槽位。
+- **大幅降低人声分离「连续 8 分钟无进度输出」报错**：VARC v1.1.19 默认流式分块 120s→30s（显存峰值缩小约 4 倍，避免溢出到共享显存换页停滞）、失败自动强杀整棵进程树（连带 ffmpeg 孙进程）并重试最多 3 次；失败收尾保留 `demucs.log` 日志不再秒删。
+- **修复并行任务一支失败另一支残留后台抢 GPU 的竞态**：分离与编码任一支失败立即终止另一支进程树并等真正退出才释放槽位；ffmpeg 编码也加入 8 分钟停滞保护与自动回退 CPU 重试。
+- **总控一键续跑按钮更清晰**：「一键启动筛选出的未完成任务（含失败步骤续跑）」——保留已完成的下载合并与封面标题，已合并成片直接重转第 4 步；状态筛选选「需处理」即可一键只重跑失败的那几部。
 
 ### v1.4.10 更新（检查更新误报旧版本修复 + 无新版本不弹面板）
 
